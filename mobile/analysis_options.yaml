@@ -1,0 +1,9 @@
+analyzer:
+  errors:
+    # Flutter 3.35+ bazı form API'lerini (DropdownButtonFormField.value, RadioListTile.groupValue)
+    # yeni adlara taşıdı; eski adlar çalışmaya devam eder.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - web/**
