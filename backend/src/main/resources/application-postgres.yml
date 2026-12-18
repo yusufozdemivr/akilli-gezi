@@ -1,0 +1,10 @@
+# Kullanım: SPRING_PROFILES_ACTIVE=postgres (docker-compose bunu otomatik yapar)
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:akilligezi}
+    username: ${DB_USER:akilligezi}
+    password: ${DB_PASSWORD:akilligezi}
+  jpa:
+    hibernate:
+      # Şema ilk açılışta oluşturulur, veri korunur. Seed yalnızca veritabanı boşsa çalışır.
+      ddl-auto: update

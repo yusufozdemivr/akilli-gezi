@@ -1,0 +1,43 @@
+# Varsayılan profil: bellekte H2. Kurulum gerektirmez; her açılışta seed verisi yeniden yüklenir.
+spring:
+  application:
+    name: akilli-gezi
+  datasource:
+    url: jdbc:h2:mem:akilligezi;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    # Üretimde mutlaka ortam değişkeniyle değiştirin (en az 32 karakter).
+    secret: ${JWT_SECRET:dev-only-secret-change-me-akilli-gezi-platformu-2026-xxxxxxxx}
+    ttl-minutes: 720
+  booking:
+    hold-minutes: 15
+    cancel-window-hours: 24
+    expire-check-ms: 30000
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:dev-webhook-secret}
+  route:
+    max-radius-m: 4000
+    walk-speed-m-per-min: 75
+    detour-factor: 1.3
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
